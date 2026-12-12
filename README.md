@@ -17,6 +17,15 @@
 
 固件编译自官方源码，默认接入官方服务端 `xiaozhi.me`，注册账号即可激活使用。
 
+### 固件版本说明
+
+| 固件 | 采样率 | 唤醒词 | 用途 |
+|---|---|---|---|
+| `xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin` | 16kHz | Hi ESP（英文版原始） | 早期版本，MAX98357A 直连方案 |
+| `xiaozhi_c3-inmp441-max98357a-st7789_4MB_48k.bin` | **48kHz** | **你好小智（中文）** | **当前推荐**：兼容 PCM5102 DAC 扩展，原 MAX98357A 也能用 |
+
+> 48k 版是为 PCM5102+TPA3116 大功率方案编译的（PCM5102 需 BCK>1MHz 才能锁 PLL）。固件内置输入重采样，唤醒、字幕、屏幕均不受影响。详见 `docs/大功率音频扩展方案.md`。
+
 ---
 
 ## 二、适用硬件
@@ -121,11 +130,12 @@ esptool --chip esp32c3 --port COM5 --baud 921600 write_flash 0x0 firmware/xiaozh
 ESP32-C3接小智系统配置/
 ├── README.md                      本说明
 ├── firmware/                      编译好的 4MB 固件（可直接烧录）
-│   └── xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin
+│   ├── xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin       16kHz 原始版
+│   └── xiaozhi_c3-inmp441-max98357a-st7789_4MB_48k.bin   48kHz 当前推荐
 ├── source/
 │   ├── board/                     自定义板型三件套（config.h/config.json/board.cc）
 │   └── build-config/              4MB 分区表 + GitHub Actions 编译 workflow
-├── docs/                          详细文档（接线、硬件、功能、使用、排障）
+├── docs/                          详细文档（接线、硬件、功能、使用、排障、大功率扩展方案）
 └── wiring/                        接线图（SVG）
 ```
 
