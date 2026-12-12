@@ -1,0 +1,8 @@
+﻿# ESP-IDF Partition Table - custom 4MB for C3 + ST7789 + I2S
+# app 2.375MB (actual ~2.15MB), assets 1.5625MB (actual ~1.38MB)
+# Name,   Type, SubType, Offset,  Size,   Flags
+nvs,      data, nvs,     0x9000,  0x4000,
+otadata,  data, ota,     0xd000,  0x2000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x260000,
+assets,   data, spiffs,  0x270000, 0x190000,
