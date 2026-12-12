@@ -21,10 +21,11 @@
 
 | 固件 | 采样率 | 唤醒词 | 用途 |
 |---|---|---|---|
-| `xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin` | **16kHz** | Hi ESP（英文） | **当前稳定版**：MAX98357A 直连方案，日常使用烧这个，120 秒实测 0 重启 |
+| `xiaozhi_c3-inmp441-max98357a-st7789_4MB_16k_zh.bin` | **16kHz** | **你好小智（中文）** | ✅ **当前推荐**：中文唤醒 + 稳定（实测 minimal sram 66KB、0 重启），日常使用烧这个 |
+| `xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin` | 16kHz | Hi ESP（英文） | 早期英文版，MAX98357A 直连方案 |
 | `xiaozhi_c3-inmp441-max98357a-st7789_4MB_48k.bin` | 48kHz | 你好小智（中文） | ⚠️ **实验产物，不可日常使用**：在 C3 上会因内存耗尽频繁重启，仅为 PCM5102 方案验证编译 |
 
-> **重要（2026-12-12 实测）**：48kHz 固件在 C3 上会频繁重启（minimal sram 仅剩 4.8KB，16k 版剩 63KB）。原因是双工下同时跑输入/输出两个重采样器吃光内存。PCM5102 扩展建议改用 ESP32-S3。详见 `docs/故障排查.md` 第 9 条和 `docs/大功率音频扩展方案.md` 第五节。
+> **重要（2026-12-12 实测）**：中文唤醒词「你好小智」（`wn9s_nihaoxiaozhi`）与采样率无关，唤醒引擎固定跑 16kHz，所以可以做到「16kHz + 中文唤醒」的稳定组合——即当前推荐的 `4MB_16k_zh.bin`。48kHz 固件会因双工下同时跑输入/输出两个重采样器吃光内存（minimal sram 仅剩 4.8KB）而频繁重启，不可日常使用。PCM5102 扩展建议改用 ESP32-S3。详见 `docs/故障排查.md` 第 9 条和 `docs/大功率音频扩展方案.md` 第五节。
 
 ---
 
@@ -130,8 +131,9 @@ esptool --chip esp32c3 --port COM5 --baud 921600 write_flash 0x0 firmware/xiaozh
 ESP32-C3接小智系统配置/
 ├── README.md                      本说明
 ├── firmware/                      编译好的 4MB 固件（可直接烧录）
-│   ├── xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin       16kHz 稳定版（日常用这个）
-│   └── xiaozhi_c3-inmp441-max98357a-st7789_4MB_48k.bin   48kHz 实验版（会重启，勿日常用）
+│   ├── xiaozhi_c3-inmp441-max98357a-st7789_4MB_16k_zh.bin  16kHz 中文版（推荐，日常用）
+│   ├── xiaozhi_c3-inmp441-max98357a-st7789_4MB.bin          16kHz 英文版（旧版）
+│   └── xiaozhi_c3-inmp441-max98357a-st7789_4MB_48k.bin      48kHz 实验版（会重启，勿日常用）
 ├── source/
 │   ├── board/                     自定义板型三件套（config.h/config.json/board.cc）
 │   └── build-config/              4MB 分区表 + GitHub Actions 编译 workflow
